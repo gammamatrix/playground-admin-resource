@@ -61,7 +61,7 @@ class UpdateRequest extends BaseUpdateRequest
         'image' => ['string'],
         'avatar' => ['string'],
         'ui' => ['nullable', 'array'],
-        'abilities' => ['array'],
+        'abilities' => ['array', 'nullable'],
         'abilities.*' => ['string'],
         'meta' => ['nullable', 'array'],
         'options' => ['nullable', 'array'],
