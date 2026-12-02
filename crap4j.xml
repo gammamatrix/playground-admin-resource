@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <crap_result>
   <project/>
-  <timestamp>2026-11-30 00:15:36</timestamp>
+  <timestamp>2026-12-02 19:18:09</timestamp>
   <stats>
     <name>Method Crap Stats</name>
-    <methodCount>46</methodCount>
+    <methodCount>50</methodCount>
     <crapMethodCount>0</crapMethodCount>
     <crapLoad>0</crapLoad>
-    <totalCrap>239</totalCrap>
+    <totalCrap>363</totalCrap>
     <crapMethodPercent>0</crapMethodPercent>
   </stats>
   <methods>
@@ -146,6 +146,17 @@
     <method>
       <package>Playground\Admin\Resource\Http\Controllers</package>
       <className>Playground\Admin\Resource\Http\Controllers\UserController</className>
+      <methodName>abilities</methodName>
+      <methodSignature>abilities(Requests\User\IndexRequest $request): JsonResponse|View|Resources\UserCollection</methodSignature>
+      <fullMethod>abilities(Requests\User\IndexRequest $request): JsonResponse|View|Resources\UserCollection</fullMethod>
+      <crap>42</crap>
+      <complexity>6</complexity>
+      <coverage>0</coverage>
+      <crapLoad>0</crapLoad>
+    </method>
+    <method>
+      <package>Playground\Admin\Resource\Http\Controllers</package>
+      <className>Playground\Admin\Resource\Http\Controllers\UserController</className>
       <methodName>create</methodName>
       <methodSignature>create(Requests\User\CreateRequest $request): JsonResponse|View|Resources\User</methodSignature>
       <fullMethod>create(Requests\User\CreateRequest $request): JsonResponse|View|Resources\User</fullMethod>
@@ -171,6 +182,28 @@
       <methodName>editPermissions</methodName>
       <methodSignature>editPermissions(User $user, Requests\User\EditRequest $request): JsonResponse|View|Resources\User</methodSignature>
       <fullMethod>editPermissions(User $user, Requests\User\EditRequest $request): JsonResponse|View|Resources\User</fullMethod>
+      <crap>20</crap>
+      <complexity>4</complexity>
+      <coverage>0</coverage>
+      <crapLoad>0</crapLoad>
+    </method>
+    <method>
+      <package>Playground\Admin\Resource\Http\Controllers</package>
+      <className>Playground\Admin\Resource\Http\Controllers\UserController</className>
+      <methodName>editAbilities</methodName>
+      <methodSignature>editAbilities(User $user, Requests\User\EditRequest $request): JsonResponse|View|Resources\User</methodSignature>
+      <fullMethod>editAbilities(User $user, Requests\User\EditRequest $request): JsonResponse|View|Resources\User</fullMethod>
+      <crap>20</crap>
+      <complexity>4</complexity>
+      <coverage>0</coverage>
+      <crapLoad>0</crapLoad>
+    </method>
+    <method>
+      <package>Playground\Admin\Resource\Http\Controllers</package>
+      <className>Playground\Admin\Resource\Http\Controllers\UserController</className>
+      <methodName>editPrivileges</methodName>
+      <methodSignature>editPrivileges(User $user, Requests\User\EditRequest $request): JsonResponse|View|Resources\User</methodSignature>
+      <fullMethod>editPrivileges(User $user, Requests\User\EditRequest $request): JsonResponse|View|Resources\User</fullMethod>
       <crap>20</crap>
       <complexity>4</complexity>
       <coverage>0</coverage>
@@ -215,6 +248,17 @@
       <methodName>permissions</methodName>
       <methodSignature>permissions(Requests\User\IndexRequest $request): JsonResponse|View|Resources\UserCollection</methodSignature>
       <fullMethod>permissions(Requests\User\IndexRequest $request): JsonResponse|View|Resources\UserCollection</fullMethod>
+      <crap>42</crap>
+      <complexity>6</complexity>
+      <coverage>0</coverage>
+      <crapLoad>0</crapLoad>
+    </method>
+    <method>
+      <package>Playground\Admin\Resource\Http\Controllers</package>
+      <className>Playground\Admin\Resource\Http\Controllers\UserController</className>
+      <methodName>privileges</methodName>
+      <methodSignature>privileges(Requests\User\IndexRequest $request): JsonResponse|View|Resources\UserCollection</methodSignature>
+      <fullMethod>privileges(Requests\User\IndexRequest $request): JsonResponse|View|Resources\UserCollection</fullMethod>
       <crap>42</crap>
       <complexity>6</complexity>
       <coverage>0</coverage>
