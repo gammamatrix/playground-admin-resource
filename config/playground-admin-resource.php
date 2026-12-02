@@ -10,7 +10,7 @@ use Playground\Auth\Policies\Policy;
 use Playground\Models\User;
 
 /**
- * Playground: CMS Resource Configuration and Environment Variables
+ * Playground: Admin Resource Configuration and Environment Variables
  *
  * @return array{
  *       about: bool,
@@ -36,11 +36,11 @@ use Playground\Models\User;
  *       >,
  *       permissions: array{
  *           forbidden: string[],
- *            settable: string[],
+ *           settable: string[],
  *        },
  *       roles: array{
  *           forbidden: string[],
- *            settable: string[],
+ *           settable: string[],
  *        },
  *       routes: array{
  *           cms: bool,
@@ -130,131 +130,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Permissions
-    |--------------------------------------------------------------------------
-    |
-    |
-    */
-
-    'permissions' => [
-        'forbidden' => [],
-        'settable' => [],
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Roles
-    |--------------------------------------------------------------------------
-    |
-    |
-    */
-
-    'roles' => [
-        'forbidden' => [
-            'root',
-        ],
-        'settable' => [
-            // Admins may be promoted to wheel.
-            [
-                'id' => 'admin',
-                'label' => 'Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'client',
-                'label' => 'Client',
-                'group' => 'user',
-            ],
-            [
-                'id' => 'client-admin',
-                'label' => 'Client Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'guest',
-                'label' => 'Guest',
-                'group' => 'user',
-            ],
-            [
-                'id' => 'manager',
-                'label' => 'Manager',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'manager-admin',
-                'label' => 'Manager Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'nobody',
-                'label' => 'Nobody',
-                'group' => 'user',
-            ],
-            [
-                'id' => 'partner',
-                'label' => 'Partner',
-                'group' => 'user',
-            ],
-            [
-                'id' => 'partner-admin',
-                'label' => 'Partner Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'publisher',
-                'label' => 'Publisher',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'publisher-admin',
-                'label' => 'Publisher Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'sales',
-                'label' => 'Sales',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'sales-admin',
-                'label' => 'Sales Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'support',
-                'label' => 'Support',
-                'group' => 'user',
-            ],
-            [
-                'id' => 'support-admin',
-                'label' => 'Support Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'user',
-                'label' => 'User',
-                'group' => 'user',
-            ],
-            [
-                'id' => 'user-admin',
-                'label' => 'User Admin',
-                'group' => 'admin',
-            ],
-            [
-                'id' => 'vendor',
-                'label' => 'Vendor',
-                'group' => 'user',
-            ],
-            [
-                'id' => 'vendor-admin',
-                'label' => 'Vendor Admin',
-                'group' => 'admin',
-            ],
-        ],
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
     | Routes
     |--------------------------------------------------------------------------
     |
@@ -302,6 +177,7 @@ return [
     | Abilities
     |--------------------------------------------------------------------------
     |
+    | settablePlayground checks all loaded packages in PLAYGROUND_AUTH_PACKAGES
     |
     */
 
@@ -315,9 +191,9 @@ return [
         ],
         'user' => [
             'playground-admin-resource:user:view',
-            // 'playground-admin-resource:user:viewAny',
+            'playground-admin-resource:user:viewAny',
             'playground-admin-resource:setting:view',
-            // 'playground-admin-resource:setting:viewAny',
+            'playground-admin-resource:setting:viewAny',
         ],
         // 'guest' => [
         //     'deny',

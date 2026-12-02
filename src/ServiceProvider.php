@@ -32,6 +32,7 @@ class ServiceProvider extends AuthServiceProvider
         /**
          * @var array{
          *        about: bool,
+         *        blade: string,
          *        layout: string,
          *        load: array{
          *            policies: bool,
@@ -39,6 +40,9 @@ class ServiceProvider extends AuthServiceProvider
          *            translations: bool,
          *            views: bool
          *        },
+         *        matrix: array{
+         *             enabled: bool,
+         *         },
          *        middleware: array{
          *            default: string|string[],
          *            auth: string|string[],
@@ -48,24 +52,31 @@ class ServiceProvider extends AuthServiceProvider
          *            class-string<Model>,
          *            class-string<Policy>
          *        >,
+         *        permissions: array{
+         *            forbidden: string[],
+         *            settable: string[],
+         *         },
+         *        roles: array{
+         *            forbidden: string[],
+         *            settable: string[],
+         *         },
          *        routes: array{
-         *             admin: bool,
-         *             settings: bool,
-         *             users: bool,
+         *            cms: bool,
+         *            pages: bool,
+         *            snippets: bool,
          *        },
          *        users: array{
          *            lockable: bool,
          *            trashable: bool,
          *            rules: string,
          *        },
-         *        blade: string,
-         *        abilities: array<string, string[]>,
          *        sitemap: array{
          *             enable: bool,
          *             guest: bool,
          *             user: bool,
          *             view: string
-         *        }
+         *        },
+         *        abilities: array<string, string[]>
          *    } $config
          */
         $config = config($this->package);

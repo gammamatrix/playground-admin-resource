@@ -7,7 +7,6 @@
         "withFormMatrix" => false,
         "withFormPublishing" => false,
         "withFormLifecycle" => false,
-        "withFormStatus" => "playground-admin-resource::user/form-status",
         "withFormLabel" => false,
         //"withFormTitle" => false,
         "withFormParent" => false,
@@ -24,7 +23,7 @@
 )
 
 @section ("form-tertiary")
-    @include ("playground-admin-resource::user/form-access-control")
+    @include ("playground-admin-resource::user/form-access-control-permissions")
 @endsection
 
 @section ("form-breadcrumbs-post-index")

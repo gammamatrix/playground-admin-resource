@@ -42,7 +42,7 @@ $columnsViewable = [
     ],
     "abilities" => [
         "hide-sm" => false,
-        "label" => "abilities",
+        "label" => "Abilities",
         "action" => "implode",
     ],
     "permissions" => [

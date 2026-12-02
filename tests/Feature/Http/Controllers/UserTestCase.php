@@ -24,7 +24,7 @@ class UserTestCase extends PlaygroundCase
      * @var array<string, string>
      */
     public array $packageInfo = [
-        'model_attribute' => 'title',
+        'model_attribute' => 'name',
         'model_camel' => 'user',
         'model_camels' => 'users',
         'model_kebab' => 'user',

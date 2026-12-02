@@ -15,6 +15,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 use Playground\Admin\Resource\Http\Requests;
 use Playground\Admin\Resource\Http\Resources;
+use Playground\Auth\Acl;
 use Playground\Models\User;
 
 /**
@@ -26,7 +27,7 @@ class UserController extends Controller
      * @var array<string, string>
      */
     public array $packageInfo = [
-        'model_attribute' => 'title',
+        'model_attribute' => 'name',
         'model_camel' => 'user',
         'model_camels' => 'users',
         'model_kebab' => 'user',
@@ -57,6 +58,94 @@ class UserController extends Controller
         'table' => 'users',
         'view' => 'playground-admin-resource::user',
     ];
+
+    /**
+     * Display a listing of User abilities.
+     *
+     * @route GET /resource/admin/users playground.admin.resource.users.abilities
+     */
+    public function abilities(
+        Requests\User\IndexRequest $request
+    ): JsonResponse|View|Resources\UserCollection {
+
+        $packageInfo = $this->packageInfo();
+
+        /**
+         * @var array{
+         *     sort: string|array<mixed>,
+         *     filter: array{
+         *         trash: string
+         *     },
+         *     perPage: int
+         * } $validated
+         */
+        $validated = $request->validated();
+
+        $query = User::addSelect(sprintf('%1$s.*', $packageInfo->table()));
+
+        $query->sort($validated['sort'] ?? null);
+
+        if (! empty($validated['filter']) && is_array($validated['filter'])) {
+
+            $query->filterTrash($validated['filter']['trash'] ?? null);
+
+            $query->filterIds(
+                $request->getPaginationIds(),
+                $validated
+            );
+
+            $query->filterFlags(
+                $request->getPaginationFlags(),
+                $validated
+            );
+
+            $query->filterDates(
+                $request->getPaginationDates(),
+                $validated
+            );
+
+            $query->filterColumns(
+                $request->getPaginationColumns(),
+                $validated
+            );
+        }
+
+        $perPage = ! empty($validated['perPage']) && is_int($validated['perPage']) ? $validated['perPage'] : null;
+        $paginator = $query->paginate($perPage);
+
+        $paginator->appends($validated);
+
+        if ($request->expectsJson()) {
+            return new Resources\UserCollection($paginator)->response($request);
+        }
+
+        $currentUser = $request->user();
+
+        $meta = [
+            'session_user_id' => $currentUser?->id,
+            'columns' => $request->getPaginationColumns(),
+            'dates' => $request->getPaginationDates(),
+            'flags' => $request->getPaginationFlags(),
+            'ids' => $request->getPaginationIds(),
+            'rules' => $request->rules(),
+            'sortable' => $request->getSortable(),
+            'timestamp' => Carbon::now()->toJson(),
+            'validated' => $validated,
+            'info' => $packageInfo,
+        ];
+
+        $data = [
+            'paginator' => $paginator,
+            'meta' => $meta,
+        ];
+
+        /**
+         * @var view-string $view
+         */
+        $view = sprintf('%1$s/abilities', $packageInfo->view());
+
+        return view($view, $data);
+    }
 
     /**
      * Create the User resource in storage.
@@ -213,12 +302,128 @@ class UserController extends Controller
             $data['_return_url'] = $validated['_return_url'];
         }
 
+        $data['acl'] = (new Acl)->get();
+
         session()->flashInput($flash);
 
         /**
          * @var view-string $view
          */
         $view = sprintf('%1$s/permissions/form', $packageInfo->view());
+
+        return view($view, $data);
+    }
+
+    /**
+     * Edit the user abilities in storage.
+     *
+     * @route GET /resource/admin/users/edit/{user}/abilities playground.admin.resource.users.abilities.edit
+     */
+    public function editAbilities(
+        User $user,
+        Requests\User\EditRequest $request
+    ): JsonResponse|View|Resources\User {
+
+        $packageInfo = $this->packageInfo();
+
+        $validated = $request->validated();
+
+        if ($request->expectsJson()) {
+            return new Resources\User($user)->additional(['meta' => [
+                'info' => $packageInfo,
+            ]])->response($request);
+        }
+
+        $currentUser = $request->user();
+
+        $flash = $user->toArray();
+
+        if (! empty($validated['_return_url'])) {
+            $flash['_return_url'] = $validated['_return_url'];
+        }
+
+        $meta = [
+            'session_user_id' => $currentUser?->id,
+            'id' => $currentUser?->id,
+            'timestamp' => Carbon::now()->toJson(),
+            'info' => $packageInfo,
+        ];
+
+        $data = [
+            'data' => $user,
+            'meta' => $meta,
+            '_method' => 'patch',
+        ];
+
+        if (! empty($validated['_return_url'])) {
+            $data['_return_url'] = $validated['_return_url'];
+        }
+
+        $data['acl'] = (new Acl)->get();
+
+        session()->flashInput($flash);
+
+        /**
+         * @var view-string $view
+         */
+        $view = sprintf('%1$s/abilities/form', $packageInfo->view());
+
+        return view($view, $data);
+    }
+
+    /**
+     * Edit the user privileges in storage.
+     *
+     * @route GET /resource/admin/users/edit/{user}/privileges playground.admin.resource.users.privileges.edit
+     */
+    public function editPrivileges(
+        User $user,
+        Requests\User\EditRequest $request
+    ): JsonResponse|View|Resources\User {
+
+        $packageInfo = $this->packageInfo();
+
+        $validated = $request->validated();
+
+        if ($request->expectsJson()) {
+            return new Resources\User($user)->additional(['meta' => [
+                'info' => $packageInfo,
+            ]])->response($request);
+        }
+
+        $currentUser = $request->user();
+
+        $flash = $user->toArray();
+
+        if (! empty($validated['_return_url'])) {
+            $flash['_return_url'] = $validated['_return_url'];
+        }
+
+        $meta = [
+            'session_user_id' => $currentUser?->id,
+            'id' => $currentUser?->id,
+            'timestamp' => Carbon::now()->toJson(),
+            'info' => $packageInfo,
+        ];
+
+        $data = [
+            'data' => $user,
+            'meta' => $meta,
+            '_method' => 'patch',
+        ];
+
+        if (! empty($validated['_return_url'])) {
+            $data['_return_url'] = $validated['_return_url'];
+        }
+
+        $data['acl'] = (new Acl)->get();
+
+        session()->flashInput($flash);
+
+        /**
+         * @var view-string $view
+         */
+        $view = sprintf('%1$s/privileges/form', $packageInfo->view());
 
         return view($view, $data);
     }
@@ -481,6 +686,94 @@ class UserController extends Controller
     }
 
     /**
+     * Display a listing of User privileges.
+     *
+     * @route GET /resource/admin/users playground.admin.resource.users.privileges
+     */
+    public function privileges(
+        Requests\User\IndexRequest $request
+    ): JsonResponse|View|Resources\UserCollection {
+
+        $packageInfo = $this->packageInfo();
+
+        /**
+         * @var array{
+         *     sort: string|array<mixed>,
+         *     filter: array{
+         *         trash: string
+         *     },
+         *     perPage: int
+         * } $validated
+         */
+        $validated = $request->validated();
+
+        $query = User::addSelect(sprintf('%1$s.*', $packageInfo->table()));
+
+        $query->sort($validated['sort'] ?? null);
+
+        if (! empty($validated['filter']) && is_array($validated['filter'])) {
+
+            $query->filterTrash($validated['filter']['trash'] ?? null);
+
+            $query->filterIds(
+                $request->getPaginationIds(),
+                $validated
+            );
+
+            $query->filterFlags(
+                $request->getPaginationFlags(),
+                $validated
+            );
+
+            $query->filterDates(
+                $request->getPaginationDates(),
+                $validated
+            );
+
+            $query->filterColumns(
+                $request->getPaginationColumns(),
+                $validated
+            );
+        }
+
+        $perPage = ! empty($validated['perPage']) && is_int($validated['perPage']) ? $validated['perPage'] : null;
+        $paginator = $query->paginate($perPage);
+
+        $paginator->appends($validated);
+
+        if ($request->expectsJson()) {
+            return new Resources\UserCollection($paginator)->response($request);
+        }
+
+        $currentUser = $request->user();
+
+        $meta = [
+            'session_user_id' => $currentUser?->id,
+            'columns' => $request->getPaginationColumns(),
+            'dates' => $request->getPaginationDates(),
+            'flags' => $request->getPaginationFlags(),
+            'ids' => $request->getPaginationIds(),
+            'rules' => $request->rules(),
+            'sortable' => $request->getSortable(),
+            'timestamp' => Carbon::now()->toJson(),
+            'validated' => $validated,
+            'info' => $packageInfo,
+        ];
+
+        $data = [
+            'paginator' => $paginator,
+            'meta' => $meta,
+        ];
+
+        /**
+         * @var view-string $view
+         */
+        $view = sprintf('%1$s/privileges', $packageInfo->view());
+
+        return view($view, $data);
+    }
+
+    /**
      * Restore the User resource from the trash.
      *
      * @route PUT /resource/admin/users/restore/{user} playground.admin.resource.users.restore
@@ -662,8 +955,13 @@ class UserController extends Controller
                 'info' => $packageInfo,
             ]])->response($request);
         }
-
         $returnUrl = $validated['_return_url'] ?? '';
+        //        dd([
+        //            '__METHOD__' => __METHOD__,
+        //            '$returnUrl' => $returnUrl,
+        //            '$validated' => $validated,
+        //            '$request->input()' => $request->input(),
+        //        ]);
 
         if ($returnUrl && is_string($returnUrl)) {
             return redirect($returnUrl);

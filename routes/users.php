@@ -44,9 +44,19 @@ Route::group([
         'uses' => 'UserController@index',
     ])->can('index', User::class);
 
+    Route::get('/abilities', [
+        'as' => 'playground.admin.resource.users.abilities',
+        'uses' => 'UserController@abilities',
+    ])->can('edit', User::class);
+
     Route::get('/permissions', [
         'as' => 'playground.admin.resource.users.permissions',
         'uses' => 'UserController@permissions',
+    ])->can('edit', User::class);
+
+    Route::get('/privileges', [
+        'as' => 'playground.admin.resource.users.privileges',
+        'uses' => 'UserController@privileges',
     ])->can('edit', User::class);
 
     // UI
@@ -61,9 +71,19 @@ Route::group([
         'uses' => 'UserController@edit',
     ])->whereUuid('user')->can('edit', 'user');
 
+    Route::get('/edit/{user}/abilities', [
+        'as' => 'playground.admin.resource.users.abilities.edit',
+        'uses' => 'UserController@editAbilities',
+    ])->whereUuid('user')->can('edit', 'user');
+
     Route::get('/edit/{user}/permissions', [
         'as' => 'playground.admin.resource.users.permissions.edit',
         'uses' => 'UserController@editPermissions',
+    ])->whereUuid('user')->can('edit', 'user');
+
+    Route::get('/edit/{user}/privileges', [
+        'as' => 'playground.admin.resource.users.privileges.edit',
+        'uses' => 'UserController@editPrivileges',
     ])->whereUuid('user')->can('edit', 'user');
 
     // Route::get('/go/{id}', [
